@@ -1,283 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101311">
-  <meta name="description" content="A data scientist's portfolio: thoughtful analysis, useful models, and clear communication.">
-  <title>Data Scientist — Portfolio</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #101311;
-      --panel: #171c19;
-      --panel-2: #1d2420;
-      --text: #eef3ed;
-      --muted: #9aa69d;
-      --line: rgba(221, 235, 224, .12);
-      --accent: #b4f27c;
-      --accent-2: #d0ffa4;
-      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --max: 1120px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    button { color: inherit; font: inherit; }
-    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
-    .topbar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: rgba(16, 19, 17, .88); backdrop-filter: blur(16px); }
-    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
-    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(180, 242, 124, .45); border-radius: 9px; color: var(--accent); font: 700 12px var(--mono); }
-    .nav-links { display: flex; align-items: center; gap: 9px; list-style: none; padding: 0; margin: 0; }
-    .nav-links > li { position: relative; }
-    .nav-link, .projects-trigger { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 8px 13px; border: 0; border-radius: 8px; background: transparent; color: #c3ccc5; font-size: 13px; cursor: pointer; transition: color .2s, background .2s; }
-    .nav-link:hover, .projects-trigger:hover, .nav-link:focus-visible, .projects-trigger:focus-visible { color: var(--text); background: rgba(255,255,255,.06); outline: none; }
-    .chevron { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
-    .dropdown { position: absolute; top: calc(100% + 11px); left: 0; width: 276px; padding: 9px; border: 1px solid var(--line); border-radius: 13px; background: #1a201c; box-shadow: 0 20px 50px rgba(0,0,0,.4); opacity: 0; visibility: hidden; transform: translateY(7px); transition: .18s ease; }
-    .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown, .has-dropdown.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
-    .has-dropdown:hover .chevron, .has-dropdown:focus-within .chevron, .has-dropdown.open .chevron { transform: rotate(225deg) translate(-2px, -1px); }
-    .dropdown-label { padding: 7px 10px 8px; color: #78857b; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-    .dropdown a { display: block; padding: 10px; border-radius: 8px; color: #dce4dd; font-size: 12px; }
-    .dropdown a:hover, .dropdown a:focus-visible { background: rgba(180,242,124,.09); color: var(--accent-2); outline: none; }
-    .dropdown small { display: block; margin-top: 2px; color: #829087; font-size: 10px; }
-    .nav-cta { margin-left: 10px; padding: 10px 15px; border-radius: 8px; background: var(--accent); color: #14200f; font: 700 11px var(--mono); transition: background .2s, transform .2s; }
-    .nav-cta:hover { background: var(--accent-2); transform: translateY(-1px); }
-    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 9px; background: transparent; cursor: pointer; }
-    .menu-toggle span { display: block; width: 17px; height: 1px; margin: 5px auto; background: var(--text); }
-
-    .hero { padding: 91px 0 76px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 75px; align-items: center; min-height: 590px; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 11px var(--mono); letter-spacing: .11em; text-transform: uppercase; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(180,242,124,.75); }
-    h1 { margin: 22px 0 19px; max-width: 650px; font-size: clamp(44px, 6.1vw, 75px); font-weight: 560; letter-spacing: -.065em; line-height: 1.03; }
-    h1 span { color: var(--accent); }
-    .hero-copy { max-width: 520px; margin: 0; color: #aab5ad; font-size: 16px; line-height: 1.85; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 17px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 12px; font-weight: 650; transition: .2s; }
-    .button.primary { border-color: var(--accent); background: var(--accent); color: #14200f; }
-    .button:hover { border-color: rgba(180,242,124,.65); transform: translateY(-2px); }
-    .button.primary:hover { background: var(--accent-2); }
-    .arrow { font-size: 16px; line-height: 1; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 23px; margin-top: 42px; color: #7f8d83; font: 10px var(--mono); letter-spacing: .04em; }
-    .hero-meta span::before { content: "↳"; margin-right: 7px; color: var(--accent); }
-
-    .visual { position: relative; min-height: 370px; padding: 22px; overflow: hidden; border: 1px solid rgba(220,236,222,.13); border-radius: 18px; background: radial-gradient(ellipse at 75% 20%, rgba(180,242,124,.12), transparent 42%), linear-gradient(145deg,#1b211d,#141815 72%); box-shadow: 0 30px 90px rgba(0,0,0,.22); }
-    .visual::after { content: ""; position: absolute; right: -76px; bottom: -128px; width: 280px; height: 280px; border: 1px solid rgba(180,242,124,.11); border-radius: 50%; box-shadow: 0 0 0 34px rgba(180,242,124,.025), 0 0 0 70px rgba(180,242,124,.02); }
-    .window-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid var(--line); color: #849087; font: 10px var(--mono); }
-    .window-dots { display: flex; gap: 5px; }
-    .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #39443c; }
-    .code-card { position: relative; z-index: 1; margin-top: 28px; color: #b0beb3; font: 12px/2 var(--mono); }
-    .code-row { display: flex; gap: 17px; }
-    .line-no { width: 15px; color: #566259; text-align: right; user-select: none; }
-    .code-key { color: #c7a5ff; }
-    .code-fn { color: #8ecbff; }
-    .code-str { color: #b9e881; }
-    .code-comment { color: #6d7a70; }
-    .chart { position: relative; z-index: 1; height: 105px; margin-top: 21px; padding: 11px 0 0 31px; border-top: 1px solid rgba(255,255,255,.06); background: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(255,255,255,.055) 26px); }
-    .chart svg { width: 100%; height: 100%; overflow: visible; }
-    .chart path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-    .chart circle { fill: var(--accent); }
-    .float-chip { position: absolute; z-index: 2; right: 22px; bottom: 25px; display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid rgba(180,242,124,.2); border-radius: 9px; background: rgba(27,35,29,.88); color: #cbd8cc; font: 10px var(--mono); }
-    .float-chip b { color: var(--accent); font-weight: 500; }
-
-    .section { padding: 88px 0; border-top: 1px solid var(--line); }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 33px; }
-    .kicker { margin: 0 0 10px; color: var(--accent); font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
-    h2 { margin: 0; font-size: clamp(28px, 4vw, 42px); font-weight: 550; letter-spacing: -.05em; line-height: 1.15; }
-    .section-note { max-width: 360px; margin: 0; color: var(--muted); font-size: 12px; }
-    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .project-card { min-height: 248px; display: flex; flex-direction: column; padding: 21px; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(150deg,rgba(255,255,255,.025),transparent 75%); transition: border .2s, transform .2s, background .2s; }
-    .project-card:hover { transform: translateY(-4px); border-color: rgba(180,242,124,.42); background-color: rgba(180,242,124,.025); }
-    .project-top { display: flex; justify-content: space-between; color: #7e8c82; font: 10px var(--mono); }
-    .project-icon { width: 35px; height: 35px; display: grid; place-items: center; margin: 21px 0 15px; border: 1px solid rgba(180,242,124,.2); border-radius: 9px; color: var(--accent); font: 14px var(--mono); }
-    .project-card h3 { margin: 0 0 7px; font-size: 16px; font-weight: 560; letter-spacing: -.025em; }
-    .project-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 17px; }
-    .tag { padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; color: #95a399; font: 9px var(--mono); }
-    .card-open { margin-top: 15px; color: var(--accent); font-size: 11px; }
-
-    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 75px; align-items: start; }
-    .about-copy { max-width: 610px; color: #aab5ad; font-size: 14px; line-height: 1.9; }
-    .about-copy p { margin: 0 0 17px; }
-    .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .principle { padding: 17px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.02); }
-    .principle b { display: block; margin-bottom: 7px; color: #e0e9e1; font-size: 12px; font-weight: 600; }
-    .principle span { color: #87948a; font-size: 10px; line-height: 1.6; }
-
-    .contact { padding: 37px 0; border-top: 1px solid var(--line); }
-    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .contact-title { margin: 0; font-size: 15px; font-weight: 550; }
-    .contact-sub { margin: 3px 0 0; color: #839087; font-size: 11px; }
-    .socials { display: flex; gap: 9px; }
-    .socials a { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; color: #bac5bc; font: 10px var(--mono); transition: .2s; }
-    .socials a:hover { border-color: rgba(180,242,124,.42); color: var(--accent); }
-    .copyright { display: flex; justify-content: space-between; padding: 17px 0 22px; border-top: 1px solid rgba(255,255,255,.055); color: #69766d; font: 9px var(--mono); }
-
-    .detail-view { min-height: calc(100vh - 190px); padding: 75px 0 90px; }
-    .back-link { display: inline-flex; gap: 9px; align-items: center; margin-bottom: 38px; color: var(--accent); font: 11px var(--mono); }
-    .detail-view h1 { max-width: 850px; font-size: clamp(40px, 6vw, 68px); }
-    .detail-lede { max-width: 660px; color: #aab5ad; font-size: 16px; line-height: 1.85; }
-    .detail-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 42px; }
-    .detail-body { display: grid; grid-template-columns: 1.3fr .7fr; gap: 60px; padding-top: 30px; border-top: 1px solid var(--line); }
-    .detail-body h2 { margin-bottom: 15px; font-size: 22px; }
-    .detail-body p { color: #aab5ad; font-size: 13px; line-height: 1.9; }
-    .detail-side { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
-    .detail-side h3 { margin: 0 0 15px; font: 10px var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
-    .detail-side p { margin: 0 0 13px; font-size: 11px; }
-    [hidden] { display: none !important; }
-
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; gap: 43px; padding-top: 75px; }
-      .visual { min-height: 350px; }
-      .project-grid { grid-template-columns: 1fr 1fr; }
-      .about-grid { grid-template-columns: 1fr; gap: 29px; }
-      .section { padding: 68px 0; }
-    }
-    @media (max-width: 620px) {
-      .wrap { width: min(100% - 34px, var(--max)); }
-      .nav { height: 66px; }
-      .menu-toggle { display: block; }
-      .nav-links { position: absolute; top: 66px; left: 0; right: 0; display: none; align-items: stretch; gap: 3px; padding: 12px 17px 17px; border-bottom: 1px solid var(--line); background: rgba(16,19,17,.98); }
-      .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links > li { width: 100%; }
-      .nav-link, .projects-trigger { width: 100%; justify-content: space-between; padding: 10px 12px; }
-      .dropdown { position: static; display: none; width: 100%; margin: 2px 0 7px; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
-      .has-dropdown.open .dropdown, .has-dropdown:focus-within .dropdown { display: block; }
-      .has-dropdown:hover .dropdown { display: none; }
-      .has-dropdown.open:hover .dropdown { display: block; }
-      .nav-cta { margin: 8px 0 0; text-align: center; }
-      .hero { min-height: auto; padding: 62px 0 56px; }
-      h1 { font-size: clamp(43px, 12vw, 62px); }
-      .hero-copy { font-size: 14px; }
-      .visual { min-height: 325px; padding: 17px; }
-      .section-heading { align-items: start; flex-direction: column; }
-      .project-grid { grid-template-columns: 1fr; }
-      .project-card { min-height: 220px; }
-      .principles { grid-template-columns: 1fr; }
-      .contact-inner { align-items: start; flex-direction: column; }
-      .copyright { gap: 10px; flex-direction: column; }
-      .detail-body { grid-template-columns: 1fr; gap: 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="Bryce Beeton — psychology, sleep, health, and suicide research.">
+<title>Bryce Beeton — Psychology</title>
+<style>
+:root{color-scheme:light;--paper:#f7f8fc;--white:#fff;--ink:#202b40;--muted:#6c778a;--line:#e5e8f0;--blue:#5979cf;--blue-dark:#3856ad;--blue-wash:#e9efff;--pink:#e98cae;--pink-wash:#fff0f5;--mint:#e5f4ef;--serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--max:1140px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.wrap{width:min(var(--max),calc(100% - 52px));margin-inline:auto}.topbar{position:sticky;z-index:20;top:0;background:rgba(250,250,253,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(223,227,237,.85)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:14px;letter-spacing:-.025em}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ccd8fb;border-radius:11px;background:var(--blue-wash);color:var(--blue-dark);font:700 12px var(--mono)}.nav-links{display:flex;align-items:center;gap:8px;list-style:none;padding:0;margin:0}.nav-links>li{position:relative}.nav-link,.menu-trigger{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 13px;border:0;border-radius:9px;background:transparent;color:#576378;font-size:13px;cursor:pointer;transition:.2s}.nav-link:hover,.menu-trigger:hover,.nav-link:focus-visible,.menu-trigger:focus-visible{outline:0;background:#eef1f8;color:var(--ink)}.chevron{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}.dropdown{position:absolute;top:calc(100% + 9px);left:0;width:280px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--white);box-shadow:0 18px 50px rgba(35,47,78,.13);opacity:0;visibility:hidden;transform:translateY(7px);transition:.18s ease}.has-dropdown:hover .dropdown,.has-dropdown:focus-within .dropdown,.has-dropdown.open .dropdown{opacity:1;visibility:visible;transform:translateY(0)}.has-dropdown:hover .chevron,.has-dropdown:focus-within .chevron,.has-dropdown.open .chevron{transform:rotate(225deg) translate(-2px,-1px)}.dropdown-label{padding:7px 10px 8px;color:#8a93a3;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.dropdown a{display:block;padding:10px;border-radius:9px;color:#34415a;font-size:12px}.dropdown a:hover,.dropdown a:focus-visible{outline:0;background:#f3f5fc;color:var(--blue-dark)}.dropdown small{display:block;margin-top:2px;color:#8993a4;font-size:10px}.nav-cta{margin-left:7px;padding:10px 15px;border:1px solid #d4defb;border-radius:9px;background:#eaf0ff;color:var(--blue-dark);font:700 10px var(--mono);letter-spacing:.04em;transition:.2s}.nav-cta:hover{background:#dce6ff;transform:translateY(-1px)}.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--white);cursor:pointer}.menu-toggle span{display:block;width:17px;height:1.5px;margin:5px auto;background:var(--ink)}
+.hero{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:65px;align-items:center;min-height:625px;padding-top:70px;padding-bottom:80px}.eyebrow,.kicker{color:var(--blue-dark);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--pink-wash)}h1{max-width:670px;margin:22px 0 19px;font:500 clamp(45px,6.3vw,75px)/1.05 var(--serif);letter-spacing:-.055em}h1 em{color:var(--blue);font-style:normal}.hero-copy{max-width:535px;margin:0;color:var(--muted);font-size:15px;line-height:1.9}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 17px;border:1px solid #dfe4ef;border-radius:9px;background:var(--white);color:#42506a;font-size:12px;font-weight:650;transition:.2s}.button.primary{border-color:var(--blue);background:var(--blue);color:white}.button:hover{transform:translateY(-2px);border-color:#aab9e8}.button.primary:hover{background:var(--blue-dark)}.arrow{font-size:16px}.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:36px;color:#8993a4;font:10px var(--mono)}.hero-meta span:before{content:"✳";margin-right:7px;color:var(--pink)}
+.art-card{position:relative;min-height:415px;overflow:hidden;border:1px solid #e7e9f2;border-radius:25px;background:linear-gradient(145deg,#fff 4%,#f1f4ff 62%,#fff1f6);box-shadow:0 22px 70px rgba(63,82,140,.1)}.art-label{position:absolute;top:20px;left:22px;z-index:2;padding:7px 10px;border:1px solid #e6eaf4;border-radius:7px;background:rgba(255,255,255,.75);color:#748097;font:9px var(--mono);letter-spacing:.08em}.brain-hero{position:absolute;width:min(86%,410px);height:auto;top:48%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 14px rgba(82,102,174,.09))}.orb{position:absolute;border-radius:50%;filter:blur(.2px)}.orb.one{width:72px;height:72px;right:38px;top:70px;background:#ffe1ec}.orb.two{width:42px;height:42px;left:38px;bottom:73px;background:#dce7ff}.orb.three{width:19px;height:19px;right:74px;bottom:52px;background:#d8f0e8}.art-note{position:absolute;right:20px;bottom:20px;max-width:160px;padding:11px 13px;border:1px solid #e6eaf4;border-radius:11px;background:rgba(255,255,255,.86);color:#758096;font:10px/1.6 var(--mono)}.art-note b{color:var(--blue-dark);font-weight:500}.sparkle{position:absolute;color:var(--pink);font-size:22px}.sparkle.s1{top:95px;left:70px}.sparkle.s2{right:82px;top:160px;color:#91a8eb;font-size:17px}
+.section{position:relative;padding:82px 0;border-top:1px solid var(--line)}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:31px}.kicker{margin:0 0 9px;color:var(--blue-dark)}h2{margin:0;font:500 clamp(29px,4vw,43px)/1.15 var(--serif);letter-spacing:-.045em}.section-note{max-width:375px;margin:0;color:var(--muted);font-size:12px}.project-grid,.paper-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.project-card,.paper-card{position:relative;display:flex;min-height:264px;flex-direction:column;padding:21px;border:1px solid #e4e8f0;border-radius:15px;background:rgba(255,255,255,.82);transition:.2s}.project-card:hover,.paper-card:hover{transform:translateY(-4px);border-color:#c5d1f4;box-shadow:0 14px 38px rgba(58,79,139,.08)}.project-top{display:flex;justify-content:space-between;color:#8b94a4;font:9px var(--mono);letter-spacing:.07em}.card-art{position:relative;width:43px;height:43px;display:grid;place-items:center;margin:21px 0 14px;border:1px solid #dbe3fb;border-radius:12px;background:linear-gradient(140deg,#f1f4ff,#fff0f5);color:var(--blue-dark)}.card-art svg{width:27px;height:27px}.project-card:nth-child(2) .card-art{background:linear-gradient(140deg,#fff0f5,#f1f4ff);border-color:#f2dce5}.project-card:nth-child(3) .card-art{background:linear-gradient(140deg,#edf4ff,#e9f6f0)}.project-card h3,.paper-card h3{margin:0 0 7px;font-size:15px;font-weight:650;letter-spacing:-.025em}.project-card p,.paper-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:17px}.tag{padding:5px 7px;border:1px solid #e6e9f0;border-radius:6px;background:#fbfbfd;color:#788397;font:9px var(--mono)}.card-open{margin-top:14px;color:var(--blue-dark);font-size:11px;font-weight:650}.card-open span{color:var(--pink)}.papers{background:linear-gradient(180deg,rgba(236,241,255,.4),transparent 90%)}.paper-card{min-height:235px}.paper-type{display:inline-flex;align-items:center;gap:7px;color:var(--blue-dark);font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}.paper-type:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}.paper-card h3{margin-top:17px}.placeholder-note{margin-top:auto;padding-top:15px;color:#9aa3b1;font:9px var(--mono)}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:74px;align-items:start}.about-copy{max-width:640px;color:var(--muted);font-size:14px;line-height:1.95}.about-copy p{margin:0 0 16px}.interest-box{position:relative;overflow:hidden;margin-top:23px;padding:20px 22px;border:1px solid #e3e8f5;border-radius:13px;background:linear-gradient(120deg,#edf2ff,#fff1f6)}.interest-box:after{content:"✳";position:absolute;right:17px;top:3px;color:rgba(233,140,174,.28);font-size:54px}.interest-box b{display:block;margin-bottom:7px;color:#405582;font-size:12px}.interest-box span{max-width:490px;display:block;color:#718097;font-size:11px;line-height:1.75}.about-brain{position:absolute;right:6%;bottom:7%;width:90px;opacity:.22;pointer-events:none}
+.contact{padding:35px 0;border-top:1px solid var(--line)}.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.contact-title{margin:0;font:500 19px var(--serif)}.contact-sub{margin:4px 0 0;color:#8993a4;font-size:11px}.socials{display:flex;gap:9px}.socials a{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e1e5ef;border-radius:8px;background:white;color:#68758a;font:10px var(--mono);transition:.2s}.socials a:hover{border-color:#c4d1f4;color:var(--blue-dark)}.copyright{display:flex;justify-content:space-between;gap:10px;padding:16px 0 22px;border-top:1px solid #e9ebf1;color:#9aa2af;font:9px var(--mono)}
+.cv-frame{height:min(78vh,900px);min-height:620px;overflow:hidden;border:1px solid #e3e7f0;border-radius:14px;background:#fff;box-shadow:0 14px 40px rgba(58,79,139,.06)}.cv-frame iframe{width:100%;height:100%;border:0}.cv-fallback{margin:12px 2px 0;color:#8993a4;font-size:10px}.cv-fallback a{color:var(--blue-dark);text-decoration:underline;text-underline-offset:3px}
+.detail-view{min-height:calc(100vh - 190px);padding:68px 0 90px}.back-link{display:inline-flex;gap:9px;align-items:center;margin-bottom:35px;color:var(--blue-dark);font:10px var(--mono)}.detail-view h1{max-width:850px;font-size:clamp(42px,6vw,68px)}.detail-lede{max-width:680px;color:var(--muted);font-size:15px;line-height:1.9}.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 40px}.detail-body{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;padding-top:28px;border-top:1px solid var(--line)}.detail-body h2{margin:0 0 13px;font-size:23px}.detail-body p{color:var(--muted);font-size:13px;line-height:1.9}.detail-side{position:relative;align-self:start;overflow:hidden;padding:21px;border:1px solid #e3e7f0;border-radius:13px;background:linear-gradient(145deg,#fff,#f0f3ff)}.detail-side h3{margin:0 0 14px;color:var(--blue-dark);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.detail-side p{margin:0 0 13px;font-size:11px}.detail-side svg{width:42px;height:42px;float:right;opacity:.7}[hidden]{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:39px;padding-top:60px}.art-card{min-height:365px}.project-grid,.paper-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:24px}.section{padding:68px 0}}
+@media(max-width:640px){.wrap{width:min(100% - 34px,var(--max))}.nav{height:66px}.menu-toggle{display:block}.nav-links{position:absolute;top:66px;left:0;right:0;display:none;align-items:stretch;gap:3px;padding:12px 17px 17px;border-bottom:1px solid var(--line);background:rgba(250,250,253,.98)}.nav-links.open{display:flex;flex-direction:column}.nav-links>li{width:100%}.nav-link,.menu-trigger{width:100%;justify-content:space-between;padding:10px 12px}.dropdown{position:static;display:none;width:100%;margin:2px 0 7px;box-shadow:none;opacity:1;visibility:visible;transform:none}.has-dropdown.open .dropdown,.has-dropdown:focus-within .dropdown{display:block}.has-dropdown:hover .dropdown{display:none}.has-dropdown.open:hover .dropdown{display:block}.nav-cta{display:block;margin:8px 0 0;text-align:center}.hero{min-height:auto;padding:58px 0 53px}h1{font-size:clamp(45px,12vw,62px)}.hero-copy{font-size:14px}.art-card{min-height:320px}.section-heading{align-items:start;flex-direction:column}.project-grid,.paper-grid{grid-template-columns:1fr}.project-card,.paper-card{min-height:220px}.contact-inner{align-items:start;flex-direction:column}.copyright{flex-direction:column}.detail-body{grid-template-columns:1fr;gap:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Portfolio home"><span class="brand-mark">DS</span><span>Data Scientist</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-      <ul class="nav-links">
-        <li><a class="nav-link" href="#home">Home</a></li>
-        <li class="has-dropdown">
-          <button class="projects-trigger" type="button" aria-expanded="false" aria-haspopup="true">Projects <i class="chevron" aria-hidden="true"></i></button>
-          <div class="dropdown" aria-label="Project pages">
-            <div class="dropdown-label">Selected work</div>
-            <a href="#project-churn">Customer Churn Analysis<small>Classification · Python</small></a>
-            <a href="#project-forecast">Demand Forecasting<small>Time series · SQL</small></a>
-            <a href="#project-health">Public Health Outcomes<small>Statistics · R</small></a>
-          </div>
-        </li>
-        <li><a class="nav-link" href="#about">About</a></li>
-        <li><a class="nav-cta" href="#contact">LET’S TALK <span aria-hidden="true">↗</span></a></li>
-      </ul>
-    </nav>
-  </header>
+<header class="topbar"><nav class="nav wrap" aria-label="Main navigation">
+<a class="brand" href="#home" aria-label="Bryce Beeton home"><span class="brand-mark">BB</span><span>Bryce Beeton</span></a>
+<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+<ul class="nav-links">
+<li><a class="nav-link" href="#home">Home</a></li>
+<li class="has-dropdown"><button class="menu-trigger" type="button" aria-expanded="false" aria-haspopup="true">Projects <i class="chevron" aria-hidden="true"></i></button><div class="dropdown" aria-label="Research project pages"><div class="dropdown-label">Research interests</div><a href="#project-sleep-mental">Sleep &amp; mental health<small>Sleep · well-being</small></a><a href="#project-sleep-physical">Sleep &amp; physical health<small>Health · recovery</small></a><a href="#project-sleep-suicide">Sleep, emotion &amp; suicide<small>Sleep · suicide research</small></a></div></li>
+<li class="has-dropdown"><button class="menu-trigger" type="button" aria-expanded="false" aria-haspopup="true">Papers &amp; Posters <i class="chevron" aria-hidden="true"></i></button><div class="dropdown" aria-label="Paper and poster pages"><div class="dropdown-label">Writing &amp; presentations</div><a href="#paper-sleep-value">Putting a Price on Sleep<small>Manuscript under review</small></a><a href="#paper-adolescent-sleep">Sleep Quality Predicts Suicidality<small>Manuscript in preparation</small></a><a href="#paper-relationships">Partner Grievances &amp; Outcomes<small>Manuscript in preparation</small></a><a href="#poster-sleep2026">SLEEP 2026<small>Poster presentation</small></a><a href="#poster-fulton2026">Fulton Conference<small>Poster presentation</small></a><a href="#poster-spsp2027">SPSP 2027<small>Upcoming poster</small></a></div></li>
+<li><a class="nav-link" href="#cv">CV</a></li><li><a class="nav-link" href="#about">About</a></li><li><a class="nav-cta" href="#contact">GET IN TOUCH&nbsp; ↗</a></li>
+</ul></nav></header>
+<main id="portfolio-view">
+<div id="home" class="wrap hero"><div><div class="eyebrow"><span class="eyebrow-dot"></span> PSYCHOLOGY · SLEEP · HEALTH</div><h1>Understanding sleep.<br><em>Understanding us.</em></h1><p class="hero-copy">I’m Bryce Beeton, a psychology student at Brigham Young University studying how sleep—and the ways we sacrifice it—shapes mental and physical health. My research experience centers on sleep measurement and clinically relevant outcomes, with a particular interest in sleep health and suicidality.</p><div class="hero-actions"><a class="button primary" href="#projects">Explore my research <span class="arrow" aria-hidden="true">↘</span></a><a class="button" href="#cv">View my CV</a></div><div class="hero-meta"><span>BYU Psychology · Statistics</span><span>Sleep research · 600+ hours</span><span>Crisis Text Line counselor</span></div></div>
+<div class="art-card" aria-label="Decorative illustration of a brain, sleep and health"><div class="art-label">SLEEP RESEARCH · BYU</div><span class="sparkle s1" aria-hidden="true">✳</span><span class="sparkle s2" aria-hidden="true">✦</span><span class="orb one"></span><span class="orb two"></span><span class="orb three"></span>
+<svg class="brain-hero" viewBox="0 0 440 350" role="img" aria-label="Pastel line illustration of a brain beneath a crescent moon"><defs><linearGradient id="brainGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7895e8"/><stop offset="1" stop-color="#e99ab8"/></linearGradient></defs><path d="M218 286c-21 16-54 13-67-7-31 8-62-16-58-48-23-18-21-55 1-71-8-28 11-58 40-63 7-32 44-47 69-27 16-24 52-24 69 0 27-18 63-3 69 27 29 5 48 35 40 63 23 18 24 53 1 71 4 32-27 56-58 48-13 20-46 23-67 7-11 17-29 17-39 0Z" fill="#fff" stroke="url(#brainGrad)" stroke-width="5" stroke-linejoin="round"/><path d="M220 74v212M218 112c-14-21-42-20-51-1-19-2-31 17-21 32-18 15-10 42 12 45-7 20 8 37 29 33 4 19 18 28 31 19M222 112c14-21 42-20 51-1 19-2 31 17 21 32 18 15 10 42-12 45 7 20-8 37-29 33-4 19-18 28-31 19M164 116c-5 12 0 22 11 27m-29 23c10 0 18 6 20 16m28-50c-10 8-10 20-3 28m30 33c-11 9-11 22-1 30m57-107c5 12 0 22-11 27m29 23c-10 0-18 6-20 16m-28-50c10 8 10 20 3 28m-30 33c11 9 11 22 1 30" fill="none" stroke="#8398d7" stroke-width="3.2" stroke-linecap="round"/><path d="M344 56a42 42 0 1 1-42 59 34 34 0 1 0 42-59Z" fill="#f4c4d4" stroke="#e99ab8" stroke-width="2"/><path d="M91 253c11 0 19 8 19 19m-10-9h-18m234 41c10 0 17 7 17 17m-9-8h-16" fill="none" stroke="#8da4e7" stroke-width="3" stroke-linecap="round"/></svg><div class="art-note"><b>From sleep lab to human impact.</b><br>PSG · EEG · actigraphy</div></div></div>
+<section id="projects" class="section"><div class="wrap"><div class="section-heading"><div><p class="kicker">01 / RESEARCH &amp; PROJECTS</p><h2>Questions grounded in the lab.</h2></div><p class="section-note">My work and research interests connect sleep measurement with psychological health. Select a project to read more.</p></div><div class="project-grid">
+<a class="project-card" href="#project-sleep-value"><div class="project-top"><span>01 — MANUSCRIPT UNDER REVIEW</span><span>↗</span></div><div class="card-art"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-11-6.3-11-14a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7.7-11 14-11 14Z" stroke="currentColor" stroke-width="1.8"/><path d="M16 9v14m4-10c0-2-1.6-3-4-3s-4 1.1-4 3 1.4 2.6 4 3 4 1 4 3-1.6 3-4 3-4-1.1-4-3" stroke="#e98cae" stroke-width="1.4" stroke-linecap="round"/></svg></div><h3>Putting a Price on Sleep</h3><p>Validation of a novel measure of how people value monetary gains and losses related to sleep.</p><div class="tags"><span class="tag">Sleep value</span><span class="tag">Measure validation</span><span class="tag">Online U.S. sample</span></div><span class="card-open">View project&nbsp; <span>→</span></span></a>
+<a class="project-card" href="#project-adolescent-sleep"><div class="project-top"><span>02 — MANUSCRIPT IN PREPARATION</span><span>↗</span></div><div class="card-art"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M21 5a11 11 0 1 0 6 19A12 12 0 0 1 21 5Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 25c2-3 5-4 8-4m-4-5h.01m5-4h.01" stroke="#e98cae" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Sleep Quality Predicts Suicidality in Adolescents</h3><p>Examining adolescent sleep quality and suicidality through the multidimensional RU-SATED framework.</p><div class="tags"><span class="tag">Adolescent sleep</span><span class="tag">RU-SATED</span><span class="tag">Suicidality</span></div><span class="card-open">View project&nbsp; <span>→</span></span></a>
+<a class="project-card" href="#project-sleep-lab"><div class="project-top"><span>03 — RESEARCH EXPERIENCE</span><span>↗</span></div><div class="card-art"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-11-6.3-11-14a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7.7-11 14-11 14Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 16h4l2-4 3 8 2-4h5" stroke="#e98cae" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Sleep lab &amp; multimodal data</h3><p>Leading PSG workflows and contributing to research using sleep, actigraphy, EEG, fMRI, and MRI measures.</p><div class="tags"><span class="tag">PSG</span><span class="tag">EEG · fMRI</span><span class="tag">Actigraphy</span></div><span class="card-open">View experience&nbsp; <span>→</span></span></a>
+</div></div></section>
+<section id="papers" class="section papers"><div class="wrap"><div class="section-heading"><div><p class="kicker">02 / PAPERS &amp; POSTERS</p><h2>Research in progress and in print.</h2></div><p class="section-note">Manuscripts and conference presentations across sleep research, suicidality, and relationship processes.</p></div><div class="paper-grid">
+<a class="paper-card" href="#paper-sleep-value"><span class="paper-type">Manuscript under review</span><h3>Putting a Price on Sleep</h3><p>Validation of the Novel Measure of Monetary Sleep Value Questionnaire in an Online U.S. Sample.</p><div class="tags"><span class="tag">Sleep measurement</span><span class="tag">Under review</span></div><span class="placeholder-note">VIEW CITATION &amp; DETAILS&nbsp; ↗</span></a>
+<a class="paper-card" href="#paper-adolescent-sleep"><span class="paper-type">Manuscript in preparation</span><h3>Sleep Quality Predicts Suicidality in Adolescents</h3><p>Examines adolescent sleep quality and suicidality using the RU-SATED sleep-health framework.</p><div class="tags"><span class="tag">Sleep health</span><span class="tag">Adolescents</span></div><span class="placeholder-note">VIEW PROJECT DETAILS&nbsp; ↗</span></a>
+<a class="paper-card" href="#paper-relationships"><span class="paper-type">Manuscript in preparation</span><h3>Themes of Partner Grievances</h3><p>Explores associations between partner commendations, grievances, and romantic relationship outcomes.</p><div class="tags"><span class="tag">Relationships</span><span class="tag">Psychology</span></div><span class="placeholder-note">VIEW PROJECT DETAILS&nbsp; ↗</span></a>
+<a class="paper-card" href="#poster-sleep2026"><span class="paper-type">Poster · SLEEP 2026</span><h3>Putting a Price on Sleep</h3><p>“Two distinct ways people value sleep gains and losses.” SLEEP 2026, Baltimore, Maryland.</p><div class="tags"><span class="tag">June 2026</span><span class="tag">Poster presentation</span></div><span class="placeholder-note">VIEW PRESENTATION CITATION&nbsp; ↗</span></a>
+<a class="paper-card" href="#poster-fulton2026"><span class="paper-type">Poster · Fulton Conference</span><h3>Putting a Price on Sleep</h3><p>“Two distinct ways people value sleep gains and losses.” Brigham Young University, Provo, Utah.</p><div class="tags"><span class="tag">2026</span><span class="tag">Poster presentation</span></div><span class="placeholder-note">VIEW PRESENTATION CITATION&nbsp; ↗</span></a>
+<a class="paper-card" href="#poster-spsp2027"><span class="paper-type">Future poster · SPSP</span><h3>Attachment and the Content of Partner Perceptions</h3><p>Planned poster at the Annual SPSP Convention, Philadelphia, Pennsylvania.</p><div class="tags"><span class="tag">February 2027</span><span class="tag">Poster presentation</span></div><span class="placeholder-note">UPCOMING PRESENTATION&nbsp; ↗</span></a>
+</div></div></section>
 
-  <main id="portfolio-view">
-    <div id="home" class="wrap hero">
-      <div>
-        <div class="eyebrow"><span class="status-dot"></span> DATA SCIENCE · ANALYTICS · RESEARCH</div>
-        <h1>Turning data<br>into <span>direction.</span></h1>
-        <p class="hero-copy">I’m a data scientist who finds the signal in complex data and makes it useful. I bring analytical rigor, thoughtful modeling, and clear communication to questions that matter.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">Explore my work <span class="arrow" aria-hidden="true">↘</span></a>
-          <a class="button" href="#about">A little about me</a>
-        </div>
-        <div class="hero-meta"><span>Curious by nature</span><span>Grounded in evidence</span><span>Built for impact</span></div>
-      </div>
-      <div class="visual" aria-label="Decorative data analysis illustration">
-        <div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>analysis.ipynb</span><span>●&nbsp; ready</span></div>
-        <div class="code-card" aria-hidden="true">
-          <div class="code-row"><span class="line-no">01</span><span><span class="code-key">def</span> <span class="code-fn">find_the_signal</span>(data):</span></div>
-          <div class="code-row"><span class="line-no">02</span><span>&nbsp;&nbsp;clean = <span class="code-fn">prepare</span>(data)</span></div>
-          <div class="code-row"><span class="line-no">03</span><span>&nbsp;&nbsp;insight = <span class="code-fn">analyze</span>(clean)</span></div>
-          <div class="code-row"><span class="line-no">04</span><span>&nbsp;&nbsp;<span class="code-key">return</span> <span class="code-str">"make it matter"</span></span></div>
-          <div class="code-row"><span class="line-no">05</span><span class="code-comment"># Better questions. Clearer answers.</span></div>
-        </div>
-        <div class="chart" aria-hidden="true"><svg viewBox="0 0 360 85" preserveAspectRatio="none"><path d="M2 68 C22 64 26 59 43 62 S66 43 83 49 S107 37 124 45 S148 26 166 37 S189 46 208 31 S232 36 250 24 S272 31 290 15 S318 25 337 8 S350 13 358 4"></path><circle cx="358" cy="4" r="3"></circle></svg></div>
-        <div class="float-chip"><b>↗</b> From insight to impact</div>
-      </div>
-    </div>
-
-    <section id="projects" class="section">
-      <div class="wrap">
-        <div class="section-heading"><div><p class="kicker">01 / SELECTED WORK</p><h2>Questions worth answering.</h2></div><p class="section-note">A few examples of how I turn raw information into a useful next step. Open a project for the full case study.</p></div>
-        <div class="project-grid">
-          <a class="project-card" href="#project-churn"><div class="project-top"><span>01 — CLASSIFICATION</span><span>↗</span></div><div class="project-icon">↗</div><h3>Customer Churn Analysis</h3><p>Identify the behaviors associated with customer attrition and help teams prioritize retention efforts.</p><div class="tags"><span class="tag">Python</span><span class="tag">Machine learning</span><span class="tag">Storytelling</span></div><span class="card-open">View case study&nbsp; →</span></a>
-          <a class="project-card" href="#project-forecast"><div class="project-top"><span>02 — FORECASTING</span><span>↗</span></div><div class="project-icon">⌁</div><h3>Demand Forecasting</h3><p>Explore time-based patterns to produce more reliable forecasts and support better planning.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Time series</span><span class="tag">Visualization</span></div><span class="card-open">View case study&nbsp; →</span></a>
-          <a class="project-card" href="#project-health"><div class="project-top"><span>03 — APPLIED RESEARCH</span><span>↗</span></div><div class="project-icon">⌖</div><h3>Public Health Outcomes</h3><p>Make population-level data easier to interpret, with careful attention to context and limitations.</p><div class="tags"><span class="tag">R</span><span class="tag">Statistics</span><span class="tag">Research</span></div><span class="card-open">View case study&nbsp; →</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="wrap about-grid">
-        <div><p class="kicker">02 / ABOUT</p><h2>Good analysis starts with a better question.</h2></div>
-        <div class="about-copy"><p>I’m drawn to the space between rigorous analysis and real-world decisions. My approach starts with understanding the problem, then choosing methods that fit the data and the people who will use the answer.</p><p>From exploratory analysis to communicating results, I care about making each step transparent, thoughtful, and useful. I’m always learning, asking sharper questions, and looking for opportunities to do work with meaning.</p>
-          <div class="principles"><div class="principle"><b>Rigor with context</b><span>Sound methods, interpreted with care.</span></div><div class="principle"><b>Clarity over complexity</b><span>Insights people can act on and explain.</span></div></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <main id="project-view" class="detail-view" hidden></main>
-
-  <footer id="contact">
-    <div class="wrap contact"><div class="contact-inner"><div><p class="contact-title">Have a question worth exploring?</p><p class="contact-sub">Let’s connect and see what the data can tell us.</p></div><div class="socials"><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">in&nbsp; LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub profile">⌘&nbsp; GitHub ↗</a></div></div></div>
-    <div class="wrap copyright"><span>© <span id="year"></span> DATA SCIENTIST PORTFOLIO</span><span>MADE WITH CURIOSITY&nbsp; · &nbsp;BUILT ON EVIDENCE</span></div>
-  </footer>
-
-  <script>
-    const projectData = {
-      "project-churn": { number: "01", category: "CLASSIFICATION · CUSTOMER ANALYTICS", title: "Customer Churn Analysis", intro: "How can we recognize when a customer may be preparing to leave—and use that signal to make their experience better?", tools: ["Python", "Pandas", "Scikit-learn", "Data visualization"], challenge: "Customer churn can look like a single outcome, but the reasons behind it are varied. The first step is to make the outcome measurable, understand the available customer and service data, and check for gaps or imbalances that could distort the picture.", approach: "A practical workflow combines exploratory analysis with a transparent classification baseline. Model performance should be compared across useful metrics, and the most influential patterns should be translated into questions a retention team can investigate. A score can guide attention; it should not replace human judgment.", outcome: "The case study is designed to deliver a clear model comparison, a short list of interpretable churn signals, and recommendations for a measured retention experiment. No customer-level action should be taken without validating the data and testing for unintended effects." },
-      "project-forecast": { number: "02", category: "TIME SERIES · OPERATIONS", title: "Demand Forecasting", intro: "How can historical demand help a team plan ahead while staying honest about uncertainty?", tools: ["SQL", "Python", "Time series", "Visualization"], challenge: "Planning from historical data means separating recurring patterns from one-off events. Missing dates, calendar effects, changing trends, and unusual spikes can all affect a forecast—and a single average error can hide when a model struggles.", approach: "The analysis starts with a time-aware data review and a simple benchmark. Candidate forecasts are evaluated on held-out periods using metrics that match the planning decision, then checked across seasons and demand levels. Forecast intervals help communicate how much uncertainty remains.", outcome: "The deliverable is a reproducible forecast with a baseline comparison, an error summary by period, and clear guidance on when the estimates are most useful. The model is treated as a planning input that should be monitored as conditions change." },
-      "project-health": { number: "03", category: "STATISTICS · APPLIED RESEARCH", title: "Public Health Outcomes", intro: "How do we make population-level patterns understandable without losing the context that gives them meaning?", tools: ["R", "Statistical analysis", "Research design", "Data storytelling"], challenge: "Public health datasets often bring together measures collected across different places and populations. Definitions, missing observations, and group differences matter, so a chart or summary can easily suggest more than the data support.", approach: "A careful analysis documents variable definitions, checks data quality, and begins with descriptive patterns. Comparisons are framed around the study design, potential confounders are considered, and uncertainty is reported alongside any estimate. Visuals are built to make both the finding and its limits visible.", outcome: "The case study produces an accessible summary of the observed patterns, transparent notes on analytic choices, and a set of questions for follow-up. Results are described as associations unless the design supports a causal conclusion." }
-    };
-    const portfolio = document.querySelector("#portfolio-view");
-    const detail = document.querySelector("#project-view");
-    function renderRoute() {
-      const key = location.hash.slice(1);
-      const project = projectData[key];
-      if (!project) { portfolio.hidden = false; detail.hidden = true; return; }
-      portfolio.hidden = true; detail.hidden = false;
-      detail.innerHTML = `<div class="wrap"><a class="back-link" href="#projects">←&nbsp; Back to all projects</a><p class="kicker">${project.number} / ${project.category}</p><h1>${project.title}</h1><p class="detail-lede">${project.intro}</p><div class="detail-meta">${project.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div><div class="detail-body"><div><h2>The question</h2><p>${project.challenge}</p><h2 style="margin-top:30px">The approach</h2><p>${project.approach}</p><h2 style="margin-top:30px">What it delivers</h2><p>${project.outcome}</p></div><aside class="detail-side"><h3>Project notes</h3><p><strong>Focus</strong><br>${project.category.toLowerCase()}</p><p><strong>Methods</strong><br>${project.tools.join(" · ")}</p><p>This portfolio page is a customizable template. Replace this example case study with your own project details, analysis, and results.</p></aside></div></div>`;
-      window.scrollTo(0, 0);
-    }
-    window.addEventListener("hashchange", renderRoute);
-    renderRoute();
-    document.querySelector("#year").textContent = new Date().getFullYear();
-    const menu = document.querySelector(".menu-toggle");
-    const links = document.querySelector(".nav-links");
-    const projectsItem = document.querySelector(".has-dropdown");
-    const projectsButton = document.querySelector(".projects-trigger");
-    menu.addEventListener("click", () => {
-      const open = links.classList.toggle("open");
-      menu.setAttribute("aria-expanded", String(open));
-      menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    });
-    projectsButton.addEventListener("click", () => {
-      const open = projectsItem.classList.toggle("open");
-      projectsButton.setAttribute("aria-expanded", String(open));
-    });
-    document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => {
-      links.classList.remove("open"); menu.setAttribute("aria-expanded", "false");
-      projectsItem.classList.remove("open"); projectsButton.setAttribute("aria-expanded", "false");
-    }));
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") { projectsItem.classList.remove("open"); projectsButton.setAttribute("aria-expanded", "false"); links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
-    });
-  </script>
+<section id="cv" class="section cv-section"><div class="wrap"><div class="section-heading"><div><p class="kicker">03 / CURRICULUM VITAE</p><h2>My background, in full.</h2></div><div><p class="section-note">Education, research, clinical service, presentations, and training.</p><a class="button primary" href="Bryce_Beeton_CV.pdf" download>Download CV <span class="arrow" aria-hidden="true">↓</span></a></div></div><div class="cv-frame"><iframe src="Bryce_Beeton_CV.pdf" title="Bryce Beeton's curriculum vitae" loading="lazy"></iframe></div><p class="cv-fallback">If the CV preview does not appear in your browser, <a href="Bryce_Beeton_CV.pdf">open the PDF here</a>.</p></div></section>
+<section id="about" class="section"><div class="wrap about-grid"><div><p class="kicker">04 / ABOUT</p><h2>Research with rigor.<br>Care with people.</h2></div><div class="about-copy"><p>I’m completing a B.S. in Psychology with a minor in Statistics at Brigham Young University, expected in April 2027. In the BYU Sleep Consortium and Pediatric Sleep Lab, I work across participant visits, polysomnography, sleep scoring, and multimodal data processing.</p><p>My research interests focus on sleep and mental health, especially the effects of sleep sacrifice and the relationship between sleep health and suicidality. I also volunteer as a Crisis Text Line counselor, supporting people navigating acute mental health and psychosocial crises.</p><div class="interest-box"><b>Research tools &amp; experience</b><span>PSG · AASM sleep scoring · Noxturnal · actigraphy · EEG · fMRI · BrainVision Analyzer · Curry · R</span></div></div></div><svg class="about-brain" viewBox="0 0 100 100" aria-hidden="true"><path d="M49 87c-16 5-25-5-22-17-12-5-12-21-3-27-4-14 6-24 18-22 5-12 20-12 26-2 11-7 23 1 22 13 12 7 10 22 2 28 4 13-7 23-19 20-7 8-17 9-24 0Z" fill="#e9edff" stroke="#8298d8" stroke-width="2.5"/><path d="M50 22v62M34 33c8 0 12 7 8 13m-16 9c8-3 14 2 13 9m20-31c-8 0-12 7-8 13m16 9c-8-3-14 2-13 9" fill="none" stroke="#e99ab8" stroke-width="2.5" stroke-linecap="round"/></svg></section>
+</main>
+<main id="detail-view" class="detail-view" hidden></main>
+<footer id="contact"><div class="wrap contact"><div class="contact-inner"><div><p class="contact-title">Let’s keep the conversation going.</p><p class="contact-sub">Interested in psychology, sleep, or research? I’d love to connect.</p></div><div class="socials"><a href="https://www.linkedin.com/in/bryce-beeton-03b1a6357/" target="_blank" rel="noreferrer" aria-label="Bryce Beeton on LinkedIn">in&nbsp; LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub profile">⌘&nbsp; GitHub ↗</a></div></div></div><div class="wrap copyright"><span>© <span id="year"></span> BRYCE BEETON</span><span>PSYCHOLOGY · SLEEP · HEALTH</span></div></footer>
+<script>
+const pages={
+"project-sleep-value":{type:"Research project · Manuscript under review",title:"Putting a Price on Sleep",lede:"This project validates a novel measure of monetary sleep value in an online U.S. sample, exploring two distinct ways people value sleep gains and losses.",focus:"Sleep value · Questionnaire validation",body:"The study examines the Novel Measure of Monetary Sleep Value Questionnaire and evaluates how people place value on sleep gains and losses. It is part of my broader interest in how people make decisions that trade sleep for other priorities.",second:"My contribution is part of a collaborative research team. The manuscript is under review. The work has also been presented as a poster at SLEEP 2026 and BYU’s Fulton Conference.",meta:["Sleep measurement","Manuscript under review","SLEEP 2026"]},
+"project-adolescent-sleep":{type:"Research project · Manuscript in preparation",title:"Sleep Quality Predicts Suicidality in Adolescents",lede:"A manuscript examining adolescent sleep quality and suicidality through the multidimensional RU-SATED sleep-health framework.",focus:"Adolescent sleep health · Suicidality",body:"This project considers sleep health as a multidimensional construct and examines how sleep quality relates to suicidality among adolescents. It connects closely with my interest in understanding sleep-related risk factors across vulnerable populations.",second:"The manuscript is in preparation. The current work includes finalizing the discussion before formatting and submission. Findings and conclusions will be described in line with the study design and evidence.",meta:["RU-SATED","Adolescent health","Manuscript in preparation"]},
+"project-sleep-lab":{type:"Research experience · BYU Sleep Consortium & Pediatric Sleep Lab",title:"Sleep lab & multimodal data",lede:"My sleep research experience spans participant visits, overnight PSG collection, scoring, team training, and processing multimodal sleep data.",focus:"PSG · Actigraphy · EEG · fMRI · MRI",body:"As a Research Assistant in the BYU Sleep Consortium, I have contributed 600+ research hours and lead the research data team’s PSG workflow. In the BYU Pediatric Sleep Lab, I serve as Research Lead, independently overseeing the PSG workflow and training staff.",second:"My work includes preparing equipment, collecting overnight data, scoring sleep stages and arousals using Noxturnal and AASM criteria, and contributing to EEG and fMRI processing workflows using BrainVision Analyzer and Curry. I also work with actigraphy, MRI, sleep diaries, questionnaires, and DLMO saliva samples.",meta:["600+ Sleep Consortium hours","150+ Pediatric Sleep Lab hours","BrainVision Analyzer"]},
+"paper-sleep-value":{type:"Manuscript · Under review",title:"Putting a Price on Sleep",lede:"Validation of the Novel Measure of Monetary Sleep Value Questionnaire in an Online U.S. Sample.",focus:"Manuscript under review",body:"Sherriff, D., Pattillo, B., Woolley, A., Beeton, B., Paxton, D., Yang, C., Nielson, S., & Kay, D. B. Putting a Price on Sleep: Validation of the Novel Measure of Monetary Sleep Value Questionnaire in an Online U.S. Sample.",second:"This collaborative manuscript is under review. Related findings were presented in 2026 as “Putting a price on sleep: Two distinct ways people value sleep gains and losses.”",meta:["Questionnaire validation","Online U.S. sample","Under review"]},
+"paper-adolescent-sleep":{type:"Manuscript · In preparation",title:"Sleep Quality Predicts Suicidality in Adolescents",lede:"Examining the relationship between sleep quality and suicidality in adolescents using the multidimensional RU-SATED sleep-health framework.",focus:"Manuscript in preparation",body:"This work examines adolescent sleep quality and suicidality with a multidimensional sleep-health framework. The project reflects my interest in risk factors for poor sleep and the relationship between sleep health and suicidality across vulnerable populations.",second:"The manuscript is in preparation. The CV lists finalizing the discussion, formatting, and submission as remaining tasks.",meta:["Adolescents","RU-SATED","Sleep & suicidality"]},
+"paper-relationships":{type:"Manuscript · In preparation",title:"Themes of Partner Grievances",lede:"Themes of Partner Grievances and Their Associations with Romantic Relationship Outcomes.",focus:"Manuscript in preparation · Personality Lab",body:"This manuscript examines partner commendations and grievances and their relationships with romantic relationship outcomes.",second:"The project is in preparation, with results and discussion remaining to be finalized before formatting and submission.",meta:["Relationship outcomes","Individual differences","In preparation"]},
+"poster-sleep2026":{type:"Conference poster · SLEEP 2026",title:"Putting a Price on Sleep",lede:"Two distinct ways people value sleep gains and losses. Presented at SLEEP 2026 in Baltimore, Maryland, June 2026.",focus:"SLEEP 2026 · Poster presentation",body:"Beeton, B., Paxton, D., Pattillo, B., Woolley, A., Sherriff, D., & Duraccio, K. (2026, June). Putting a price on sleep: Two distinct ways people value sleep gains and losses. SLEEP 2026, Baltimore, MD.",second:"The poster presented work on how people value sleep gains and losses, alongside the collaborative manuscript validating a measure of monetary sleep value.",meta:["Sleep research","Poster","Baltimore, Maryland"]},
+"poster-fulton2026":{type:"Conference poster · Fulton Conference 2026",title:"Putting a Price on Sleep",lede:"Two distinct ways people value sleep gains and losses. Presented at the Fulton Conference at Brigham Young University in Provo, Utah.",focus:"BYU Fulton Conference · Poster presentation",body:"Beeton, B., Paxton, D., Pattillo, B., Woolley, A., Sherriff, D., & Duraccio, K. (2026). Putting a price on sleep: Two distinct ways people value sleep gains and losses. Fulton Conference, Brigham Young University, Provo, UT.",second:"This campus presentation shared the sleep-value research with the BYU community.",meta:["Sleep research","Poster","Brigham Young University"]},
+"poster-spsp2027":{type:"Future conference poster · SPSP 2027",title:"Attachment and the Content of Partner Perceptions",lede:"A future poster presentation scheduled for the Annual SPSP Convention in Philadelphia, February 2027.",focus:"Annual SPSP Convention · Future poster",body:"Beeton, B., Todd, B., Howard, S., & Weidmann, R. (2027, February). Attachment and the content of partner perceptions. Annual SPSP Convention, Philadelphia, PA.",second:"This presentation is listed as upcoming in my CV.",meta:["Attachment","Partner perceptions","February 2027"]}
+}
+const portfolio=document.querySelector("#portfolio-view"),detail=document.querySelector("#detail-view");
+function renderRoute(){const page=pages[location.hash.slice(1)];if(!page){portfolio.hidden=false;detail.hidden=true;return}portfolio.hidden=true;detail.hidden=false;detail.innerHTML=`<div class="wrap"><a class="back-link" href="${page.type.includes("Paper")||page.type.includes("Poster")?"#papers":"#projects"}">←&nbsp; Back to ${page.type.includes("Paper")||page.type.includes("Poster")?"papers & posters":"research interests"}</a><p class="kicker">${page.type}</p><h1>${page.title}</h1><p class="detail-lede">${page.lede}</p><div class="detail-meta">${page.meta.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="detail-body"><div><h2>The question</h2><p>${page.body}</p><h2 style="margin-top:28px">Why it matters to me</h2><p>${page.second}</p></div><aside class="detail-side"><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M30 51c-10 4-18-3-16-12-8-4-7-14-1-18-2-9 4-15 12-13 3-8 13-8 17-1 8-4 16 2 15 10 8 5 7 15 1 19 2 8-5 15-13 13-4 6-11 6-15 2Z" fill="#fff" stroke="#8298d8" stroke-width="2.5"/><path d="M30 9v40M18 18c6 0 9 5 6 9m-11 6c6-2 10 2 9 7m14-22c-6 0-9 5-6 9m11 6c-6-2-10 2-9 7" stroke="#e99ab8" stroke-width="2" stroke-linecap="round"/></svg><h3>At a glance</h3><p><strong>Focus</strong><br>${page.focus}</p><p>${page.type.includes("editable")?"Starter content: replace this text with your actual paper or poster details before publishing.":"This is a research interest page. It describes questions I hope to explore, not completed study findings."}</p></aside></div></div>`;window.scrollTo(0,0)}
+window.addEventListener("hashchange",renderRoute);renderRoute();document.querySelector("#year").textContent=new Date().getFullYear();
+const menu=document.querySelector(".menu-toggle"),links=document.querySelector(".nav-links"),dropdowns=[...document.querySelectorAll(".has-dropdown")];
+menu.addEventListener("click",()=>{const open=links.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
+dropdowns.forEach(item=>{const button=item.querySelector(".menu-trigger");button.addEventListener("click",()=>{const open=item.classList.toggle("open");button.setAttribute("aria-expanded",String(open))})});
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");menu.setAttribute("aria-expanded","false");dropdowns.forEach(item=>{item.classList.remove("open");item.querySelector(".menu-trigger").setAttribute("aria-expanded","false")})}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){links.classList.remove("open");menu.setAttribute("aria-expanded","false");dropdowns.forEach(item=>{item.classList.remove("open");item.querySelector(".menu-trigger").setAttribute("aria-expanded","false")})}});
+</script>
 </body>
 </html>
